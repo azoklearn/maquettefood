@@ -1,0 +1,2821 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="O.FOOD NANCY & Shichi Korean — Street food coréenne authentique. Double friture, saveurs intenses. Commander en Click & Collect ou Livraison. 100% Halal. Note Google 4,8/5.">
+<title>O.FOOD NANCY & Shichi Korean — Street Food Coréenne Authentique</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@400;600;700&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@900,700,500,400&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   FONT FACE — HAKIO
+   ============================================================ */
+@font-face {
+  font-family: 'Hakio';
+  src: url('hakio/Hakio Free Trial.woff2') format('woff2'),
+       url('hakio/Hakio Free Trial.woff') format('woff'),
+       url('hakio/Hakio Free Trial.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ============================================================
+   CSS CUSTOM PROPERTIES
+   ============================================================ */
+:root {
+  --red-deep: #C0392B;
+  --red-vivid: #E74C3C;
+  --gold: #F39C12;
+  --yellow: #F1C40F;
+  --black: #0A0A0A;
+  --dark: #1A1A1A;
+  --dark2: #222222;
+  --white: #FFFFFF;
+  --white-soft: #F5F5F5;
+  --green: #27AE60;
+  --glass: rgba(255,255,255,0.05);
+  --glass-border: rgba(255,255,255,0.1);
+  --shadow-red: 0 0 60px rgba(231,76,60,0.3);
+  --shadow-gold: 0 0 40px rgba(243,156,18,0.4);
+  --font-display: 'Bebas Neue', 'Oswald', sans-serif;
+  --font-body: 'Poppins', sans-serif;
+  --transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/* ============================================================
+   RESET & BASE
+   ============================================================ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--black);
+  color: var(--white);
+  overflow-x: hidden;
+  cursor: default;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--black); }
+::-webkit-scrollbar-thumb { background: var(--red-deep); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--gold); }
+
+img { display: block; max-width: 100%; }
+a { text-decoration: none; color: inherit; }
+button { cursor: pointer; border: none; outline: none; font-family: var(--font-body); }
+
+/* Film grain overlay */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.4;
+}
+
+/* ============================================================
+   LOADING SCREEN
+   ============================================================ */
+#loading-screen {
+  position: fixed;
+  inset: 0;
+  background: var(--black);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 10000;
+  transition: opacity 0.8s ease, visibility 0.8s ease;
+}
+
+#loading-screen.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.loading-video-wrap {
+  width: clamp(140px, 22vw, 200px);
+  height: clamp(140px, 22vw, 200px);
+  border-radius: 16px;
+  background: linear-gradient(135deg, var(--red-deep) 0%, #E8500A 60%, var(--gold) 100%);
+  box-shadow: 0 0 60px rgba(192,57,43,0.5), 0 0 120px rgba(243,156,18,0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: logoPulse 1.4s ease-in-out infinite alternate;
+  margin-bottom: 0.5rem;
+}
+
+.loading-video {
+  width: 80%;
+  height: 80%;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+.loading-sub {
+  font-size: 1.1rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.9);
+  margin-top: 1.2rem;
+}
+
+@keyframes logoPulse {
+  from { opacity: 0.7; transform: scale(0.97); }
+  to { opacity: 1; transform: scale(1.03); }
+}
+
+/* ============================================================
+   NAVIGATION
+   ============================================================ */
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  padding: 1.2rem 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: var(--transition);
+}
+
+nav.scrolled {
+  background: rgba(10,10,10,0.92);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  padding: 0.8rem 5%;
+  box-shadow: 0 4px 30px rgba(0,0,0,0.5);
+}
+
+.nav-logo {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  letter-spacing: 0.05em;
+  background: linear-gradient(135deg, var(--red-vivid), var(--gold));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  flex-shrink: 0;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 2.5rem;
+  list-style: none;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.nav-icons {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  flex-shrink: 0;
+}
+
+.nav-icon-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255,255,255,0.7);
+  transition: var(--transition);
+}
+
+.nav-icon-btn:hover {
+  background: linear-gradient(135deg, var(--red-deep), var(--red-vivid));
+  border-color: transparent;
+  color: var(--white);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(231,76,60,0.4);
+}
+
+.nav-icon-btn svg {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+}
+
+.nav-links a {
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.75);
+  transition: var(--transition);
+  position: relative;
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--gold);
+  transition: width 0.3s ease;
+}
+
+.nav-links a:hover { color: var(--white); }
+.nav-links a:hover::after { width: 100%; }
+
+.nav-cta {
+  background: linear-gradient(135deg, var(--red-deep), var(--red-vivid));
+  color: var(--white) !important;
+  padding: 0.6rem 1.4rem;
+  border-radius: 50px;
+  font-size: 0.8rem !important;
+  box-shadow: 0 4px 20px rgba(231,76,60,0.4);
+  transition: var(--transition) !important;
+}
+
+.nav-cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(231,76,60,0.6) !important;
+}
+
+.nav-cta::after { display: none !important; }
+
+/* Hamburger */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  padding: 4px;
+  z-index: 1001;
+}
+
+.hamburger span {
+  display: block;
+  width: 26px;
+  height: 2px;
+  background: var(--white);
+  border-radius: 2px;
+  transition: var(--transition);
+  transform-origin: center;
+}
+
+.hamburger.active span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.hamburger.active span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+.hamburger.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* Mobile menu */
+.mobile-menu {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(10,10,10,0.97);
+  backdrop-filter: blur(20px);
+  z-index: 999;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.mobile-menu.active { display: flex; opacity: 1; }
+
+.mobile-menu a {
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  letter-spacing: 0.1em;
+  color: var(--white-soft);
+  transition: color 0.3s;
+}
+
+.mobile-menu a:hover { color: var(--gold); }
+
+/* ============================================================
+   HERO SECTION
+   ============================================================ */
+#hero {
+  position: relative;
+  height: 100vh;
+  max-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  background: #0D0D0D;
+  overflow: hidden;
+  padding-top: 80px;
+}
+
+/* Accent déco gauche */
+#hero::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: linear-gradient(to bottom, transparent, var(--red-vivid), var(--gold), transparent);
+  opacity: 0.6;
+}
+
+/* Lueur rouge derrière le texte */
+#hero::after {
+  content: '';
+  position: absolute;
+  left: -100px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(192,57,43,0.12) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to right, #0D0D0D 25%, transparent 65%),
+    linear-gradient(to top, #0D0D0D 0%, transparent 35%);
+  z-index: 5;
+  pointer-events: none;
+}
+
+.hero-left {
+  position: relative;
+  z-index: 7;
+  padding: 4rem 4rem 4rem 8%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  padding-top: 12vh;
+}
+
+.hero-right {
+  position: relative;
+  height: 100%;
+  overflow: visible;
+  align-self: stretch;
+}
+
+.hero-deco-rect {
+  position: absolute;
+  top: 2%;
+  right: 8%;
+  width: 84%;
+  height: 98%;
+  background: linear-gradient(135deg, var(--red-deep) 0%, #E8500A 50%, var(--gold) 100%);
+  border-radius: 18px;
+  z-index: 0;
+  box-shadow: 0 20px 80px rgba(192,57,43,0.45), 0 0 60px rgba(243,156,18,0.2);
+  /* légère rotation pour effet dynamique */
+  transform: rotate(2deg);
+}
+
+#hero-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 6;
+  pointer-events: none;
+}
+
+.hero-right-img {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+/* Dégradé fondu gauche sur la photo */
+
+.hero-content {
+  position: relative;
+  z-index: 5;
+  text-align: left;
+  width: 100%;
+}
+
+.hero-badges {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.8rem;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.45rem 1.1rem;
+  border-radius: 50px;
+  font-family: 'Satoshi', var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border: 1px solid;
+  animation: badgePop 0.6s cubic-bezier(0.34,1.56,0.64,1) both;
+}
+
+.badge-halal {
+  background: rgba(39,174,96,0.15);
+  border-color: rgba(39,174,96,0.5);
+  color: #4ade80;
+  animation-delay: 0.2s;
+}
+
+.badge-rating {
+  background: rgba(243,156,18,0.15);
+  border-color: rgba(243,156,18,0.5);
+  color: var(--gold);
+  animation-delay: 0.4s;
+}
+
+@keyframes badgePop {
+  from { opacity: 0; transform: scale(0.7) translateY(10px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.hero-title {
+  font-family: 'Hakio', var(--font-display);
+  font-weight: normal;
+  font-size: clamp(2rem, 4.5vw, 4rem);
+  line-height: 1.05;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  margin-bottom: 0.8rem;
+  overflow: hidden;
+}
+
+.hero-title .line {
+  display: block;
+  overflow: hidden;
+}
+
+.hero-title .line span {
+  display: block;
+  transform: translateY(110%);
+  animation: slideUp 0.9s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+}
+
+.hero-title .line:nth-child(1) span { animation-delay: 0.5s; }
+.hero-title .line:nth-child(2) span {
+  animation-delay: 0.7s;
+  background: linear-gradient(135deg, var(--red-vivid), var(--gold));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+@keyframes slideUp {
+  to { transform: translateY(0); }
+}
+
+.hero-subtitle {
+  font-family: 'Satoshi', var(--font-body);
+  font-weight: 500;
+  font-size: clamp(0.75rem, 1.2vw, 0.9rem);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.6);
+  margin-bottom: 1.5rem;
+  opacity: 0;
+  animation: fadeIn 0.8s ease 1.2s forwards;
+}
+
+.hero-address {
+  font-family: 'Satoshi', var(--font-body);
+  font-weight: 400;
+  font-size: 1rem;
+  color: rgba(255,255,255,0.55);
+  margin-bottom: 2.5rem;
+  line-height: 1.7;
+  opacity: 0;
+  animation: fadeIn 0.8s ease 1.4s forwards;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.hero-address span {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.hero-address strong {
+  color: rgba(255,255,255,0.8);
+}
+
+.hero-desc {
+  font-family: 'Satoshi', var(--font-body);
+  font-weight: 400;
+  font-size: clamp(0.95rem, 1.8vw, 1.1rem);
+  color: rgba(255,255,255,0.7);
+  max-width: 480px;
+  margin: 0 0 2rem;
+  line-height: 1.7;
+  opacity: 0;
+  animation: fadeIn 0.8s ease 1.4s forwards;
+}
+
+.hero-ctas {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 1.2rem;
+  flex-wrap: wrap;
+  opacity: 0;
+  animation: fadeIn 0.8s ease 1.6s forwards;
+}
+
+@keyframes fadeIn {
+  to { opacity: 1; }
+}
+
+/* Delivery platform buttons */
+.delivery-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.75rem 1.6rem;
+  border-radius: 50px;
+  font-family: 'Satoshi', var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  transition: var(--transition);
+  border: 1px solid transparent;
+}
+
+.ubereats-btn {
+  background: rgba(6,193,103,0.12);
+  border-color: rgba(6,193,103,0.4);
+  color: #06C167;
+}
+
+.ubereats-btn:hover {
+  background: rgba(6,193,103,0.22);
+  border-color: #06C167;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(6,193,103,0.25);
+}
+
+.deliveroo-btn {
+  background: rgba(0,204,188,0.12);
+  border-color: rgba(0,204,188,0.4);
+  color: #00CCBC;
+}
+
+.deliveroo-btn:hover {
+  background: rgba(0,204,188,0.22);
+  border-color: #00CCBC;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(0,204,188,0.25);
+}
+
+/* Buttons */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1rem 2.2rem;
+  background: linear-gradient(135deg, var(--red-deep) 0%, var(--red-vivid) 50%, var(--gold) 100%);
+  background-size: 200% auto;
+  color: var(--white);
+  font-family: 'Satoshi', var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border-radius: 50px;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s ease;
+  box-shadow: 0 6px 30px rgba(231,76,60,0.5);
+}
+
+.btn-primary:hover {
+  background-position: right center;
+  transform: translateY(-3px);
+  box-shadow: 0 12px 40px rgba(231,76,60,0.7);
+}
+
+.btn-primary::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.15) 50%, transparent 100%);
+  background-size: 200% 100%;
+  background-position: -100% 0;
+  transition: background-position 0.6s ease;
+  border-radius: 50px;
+}
+
+.btn-primary:hover::after { background-position: 100% 0; }
+
+/* Ripple effect */
+.btn-primary .ripple {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.3);
+  transform: scale(0);
+  animation: rippleAnim 0.6s linear;
+  pointer-events: none;
+}
+
+@keyframes rippleAnim {
+  to { transform: scale(4); opacity: 0; }
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1rem 2.2rem;
+  background: transparent;
+  color: var(--white);
+  font-family: 'Satoshi', var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border-radius: 50px;
+  border: 1px solid rgba(255,255,255,0.3);
+  transition: var(--transition);
+  backdrop-filter: blur(10px);
+}
+
+.btn-secondary:hover {
+  background: rgba(255,255,255,0.1);
+  border-color: var(--gold);
+  color: var(--gold);
+  transform: translateY(-3px);
+}
+
+/* Scroll indicator */
+.scroll-indicator {
+  position: absolute;
+  bottom: 2.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  opacity: 0;
+  animation: fadeIn 1s ease 2s forwards;
+}
+
+.scroll-indicator span {
+  font-size: 0.65rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.4);
+}
+
+.scroll-chevron {
+  width: 20px;
+  height: 20px;
+  border-right: 2px solid var(--gold);
+  border-bottom: 2px solid var(--gold);
+  transform: rotate(45deg);
+  animation: chevronPulse 1.5s ease-in-out infinite;
+}
+
+@keyframes chevronPulse {
+  0%, 100% { opacity: 0.3; transform: rotate(45deg) translateY(-4px); }
+  50% { opacity: 1; transform: rotate(45deg) translateY(4px); }
+}
+
+/* ============================================================
+   SECTION GENERIC STYLES
+   ============================================================ */
+section {
+  padding: 7rem 5%;
+}
+
+.section-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.section-label::before,
+.section-label::after {
+  content: '';
+  flex: 1;
+  max-width: 40px;
+  height: 1px;
+  background: var(--gold);
+  opacity: 0.5;
+}
+
+.section-label::before { max-width: 20px; }
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  line-height: 1;
+  margin-bottom: 1.5rem;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.23,1,0.32,1);
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ============================================================
+   ABOUT / CONCEPT SECTION
+   ============================================================ */
+#about {
+  background: var(--dark);
+  position: relative;
+  overflow: hidden;
+}
+
+#about::before {
+  content: '';
+  position: absolute;
+  top: -200px;
+  right: -200px;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(192,57,43,0.08) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5rem;
+  align-items: center;
+  max-width: 1300px;
+  margin: 0 auto;
+}
+
+.about-text .section-label { justify-content: flex-start; }
+.about-text .section-label::after { display: none; }
+
+.about-text p {
+  font-size: 1.05rem;
+  line-height: 1.85;
+  color: rgba(255,255,255,0.65);
+  margin-bottom: 1.5rem;
+}
+
+.about-text p strong { color: var(--white); }
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+  margin-top: 3rem;
+}
+
+.stat-card {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  padding: 1.5rem;
+  text-align: center;
+  backdrop-filter: blur(10px);
+  transition: var(--transition);
+}
+
+.stat-card:hover {
+  border-color: rgba(243,156,18,0.3);
+  box-shadow: 0 8px 30px rgba(243,156,18,0.1);
+  transform: translateY(-4px);
+}
+
+.stat-number {
+  font-family: var(--font-display);
+  font-size: 2.8rem;
+  letter-spacing: 0.02em;
+  background: linear-gradient(135deg, var(--red-vivid), var(--gold));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1;
+  margin-bottom: 0.4rem;
+}
+
+.stat-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.5);
+}
+
+.about-image-wrap {
+  position: relative;
+}
+
+.about-img-frame {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  aspect-ratio: 4/5;
+  box-shadow: 0 30px 80px rgba(0,0,0,0.6), var(--shadow-red);
+}
+
+.about-img-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s ease;
+}
+
+.about-img-frame:hover img { transform: scale(1.05); }
+
+.about-img-frame::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(10,10,10,0.6) 0%, transparent 60%);
+  z-index: 1;
+}
+
+.about-badge {
+  position: absolute;
+  bottom: -1.5rem;
+  left: -1.5rem;
+  background: linear-gradient(135deg, var(--red-deep), var(--red-vivid));
+  border-radius: 16px;
+  padding: 1.2rem 1.5rem;
+  z-index: 2;
+  box-shadow: 0 10px 40px rgba(231,76,60,0.5);
+}
+
+.about-badge .badge-icon { font-size: 1.8rem; margin-bottom: 0.3rem; }
+.about-badge .badge-text { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; white-space: nowrap; }
+
+.about-deco {
+  position: absolute;
+  top: -1.5rem;
+  right: -1.5rem;
+  width: 80px;
+  height: 80px;
+  border: 2px solid var(--gold);
+  border-radius: 16px;
+  opacity: 0.4;
+  animation: rotateSlow 10s linear infinite;
+}
+
+@keyframes rotateSlow {
+  to { transform: rotate(360deg); }
+}
+
+/* ============================================================
+   MENU / BEST SELLERS SECTION
+   ============================================================ */
+#menu {
+  background: var(--black);
+  position: relative;
+  overflow: hidden;
+}
+
+#menu::after {
+  content: '맛있는';
+  position: absolute;
+  right: -2%;
+  top: 50%;
+  transform: translateY(-50%) rotate(-90deg);
+  font-family: var(--font-display);
+  font-size: 12rem;
+  color: rgba(255,255,255,0.02);
+  pointer-events: none;
+  user-select: none;
+  letter-spacing: 0.1em;
+}
+
+.menu-header {
+  text-align: center;
+  max-width: 600px;
+  margin: 0 auto 4rem;
+}
+
+.menu-header .section-label { justify-content: center; }
+
+.menu-divider {
+  width: 80px;
+  height: 3px;
+  background: linear-gradient(90deg, var(--red-vivid), var(--gold));
+  border-radius: 2px;
+  margin: 0 auto 1rem;
+}
+
+.menu-desc {
+  color: rgba(255,255,255,0.55);
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2rem;
+  max-width: 1200px;
+  margin: 0 auto 3rem;
+}
+
+/* Menu Cards */
+.menu-card {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  overflow: hidden;
+  position: relative;
+  backdrop-filter: blur(10px);
+  transition: var(--transition);
+  cursor: pointer;
+  transform-style: preserve-3d;
+}
+
+.menu-card:hover {
+  border-color: rgba(243,156,18,0.4);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.5), 0 0 0 1px rgba(243,156,18,0.15);
+  transform: translateY(-8px);
+}
+
+.menu-card-img {
+  position: relative;
+  aspect-ratio: 16/10;
+  overflow: hidden;
+}
+
+.menu-card-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.23,1,0.32,1);
+}
+
+.menu-card:hover .menu-card-img img { transform: scale(1.1); }
+
+.menu-card-img-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(10,10,10,0.9) 0%, transparent 60%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+}
+
+.menu-card:hover .menu-card-img-overlay { opacity: 1; }
+
+.menu-order-btn {
+  padding: 0.8rem 1.8rem;
+  background: linear-gradient(135deg, var(--red-deep), var(--gold));
+  color: var(--white);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border-radius: 50px;
+  transform: translateY(15px);
+  opacity: 0;
+  transition: all 0.4s cubic-bezier(0.34,1.56,0.64,1);
+  border: none;
+}
+
+.menu-card:hover .menu-order-btn { transform: translateY(0); opacity: 1; }
+
+.card-badge {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  z-index: 3;
+  padding: 0.35rem 0.9rem;
+  border-radius: 50px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: linear-gradient(135deg, var(--red-deep), var(--red-vivid));
+  color: var(--white);
+  box-shadow: 0 4px 15px rgba(231,76,60,0.4);
+}
+
+.card-badge.bestseller { background: linear-gradient(135deg, var(--gold), #e67e22); }
+
+.menu-card-body { padding: 1.5rem; }
+
+.menu-card-name {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  letter-spacing: 0.04em;
+  margin-bottom: 0.5rem;
+  color: var(--white);
+}
+
+.menu-card-desc {
+  font-size: 0.88rem;
+  color: rgba(255,255,255,0.55);
+  line-height: 1.6;
+  margin-bottom: 1rem;
+}
+
+.menu-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.menu-card-price {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  letter-spacing: 0.02em;
+  background: linear-gradient(135deg, var(--gold), var(--yellow));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.menu-card-tags {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.tag {
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.25rem 0.6rem;
+  border-radius: 50px;
+  border: 1px solid rgba(255,255,255,0.15);
+  color: rgba(255,255,255,0.5);
+}
+
+.menu-cta-wrap { text-align: center; }
+
+/* ============================================================
+   ORDER POPUP
+   ============================================================ */
+#order-popup {
+  position: fixed;
+  inset: 0;
+  z-index: 9000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.35s ease, visibility 0.35s ease;
+}
+
+#order-popup.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.popup-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.75);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.popup-card {
+  position: relative;
+  z-index: 1;
+  background: #161616;
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 24px;
+  padding: 2.5rem;
+  width: 90%;
+  max-width: 420px;
+  box-shadow: 0 30px 80px rgba(0,0,0,0.6), 0 0 0 1px rgba(255,255,255,0.05);
+  transform: translateY(20px) scale(0.97);
+  transition: transform 0.35s cubic-bezier(0.34,1.56,0.64,1);
+}
+
+#order-popup.active .popup-card {
+  transform: translateY(0) scale(1);
+}
+
+.popup-close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  color: rgba(255,255,255,0.6);
+  font-size: 1.1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.popup-close:hover { background: var(--red-vivid); color: white; border-color: transparent; }
+
+.popup-title {
+  font-family: 'Satoshi', var(--font-display);
+  font-weight: 700;
+  font-size: 1.4rem;
+  margin-bottom: 0.4rem;
+  color: var(--white);
+}
+
+.popup-sub {
+  font-size: 0.85rem;
+  color: rgba(255,255,255,0.45);
+  margin-bottom: 2rem;
+  letter-spacing: 0.05em;
+}
+
+.popup-divider {
+  width: 40px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--red-vivid), var(--gold));
+  border-radius: 2px;
+  margin-bottom: 1.8rem;
+}
+
+.popup-options {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.popup-option {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  padding: 1.1rem 1.4rem;
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,0.08);
+  background: rgba(255,255,255,0.03);
+  cursor: pointer;
+  transition: var(--transition);
+  text-decoration: none;
+  color: var(--white);
+}
+
+.popup-option:hover {
+  transform: translateX(6px);
+  border-color: rgba(255,255,255,0.2);
+  background: rgba(255,255,255,0.07);
+}
+
+.popup-option.ubereats:hover { border-color: rgba(6,193,103,0.5); box-shadow: 0 4px 20px rgba(6,193,103,0.15); }
+.popup-option.deliveroo:hover { border-color: rgba(0,204,188,0.5); box-shadow: 0 4px 20px rgba(0,204,188,0.15); }
+
+.popup-option img { height: 28px; width: auto; flex-shrink: 0; }
+
+.popup-option-text { flex: 1; }
+.popup-option-name { font-weight: 700; font-size: 0.95rem; margin-bottom: 0.15rem; }
+.popup-option-desc { font-size: 0.75rem; color: rgba(255,255,255,0.4); }
+
+.popup-option-arrow {
+  font-size: 1rem;
+  color: rgba(255,255,255,0.3);
+  transition: transform 0.3s ease;
+}
+
+.popup-option:hover .popup-option-arrow { transform: translateX(4px); color: var(--white); }
+
+/* ============================================================
+   LOYALTY / GOURMET REWARDS
+   ============================================================ */
+#loyalty {
+  background: linear-gradient(135deg, rgba(10,10,10,0.88) 0%, rgba(26,10,10,0.82) 50%, rgba(10,10,10,0.88) 100%),
+              url('foot.jpg') center center / cover no-repeat;
+  position: relative;
+  overflow: hidden;
+}
+
+#loyalty::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 20% 50%, rgba(192,57,43,0.06) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 50%, rgba(243,156,18,0.05) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+/* Decorative geometric pattern */
+.loyalty-pattern {
+  position: absolute;
+  inset: 0;
+  background-image:
+    repeating-linear-gradient(0deg, transparent, transparent 39px, rgba(255,255,255,0.015) 39px, rgba(255,255,255,0.015) 40px),
+    repeating-linear-gradient(90deg, transparent, transparent 39px, rgba(255,255,255,0.015) 39px, rgba(255,255,255,0.015) 40px);
+  pointer-events: none;
+}
+
+.loyalty-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.loyalty-crown {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+  display: inline-block;
+  animation: crownFloat 3s ease-in-out infinite;
+}
+
+@keyframes crownFloat {
+  0%, 100% { transform: translateY(0) rotate(-3deg); }
+  50% { transform: translateY(-10px) rotate(3deg); }
+}
+
+.loyalty-steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  margin: 4rem 0;
+}
+
+.loyalty-step {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  padding: 2.5rem 2rem;
+  position: relative;
+  overflow: hidden;
+  transition: var(--transition);
+}
+
+.loyalty-step:hover {
+  border-color: rgba(243,156,18,0.3);
+  transform: translateY(-6px);
+  box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+}
+
+.loyalty-step::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+
+.loyalty-step:hover::before { opacity: 1; }
+
+.step-icon {
+  font-size: 3rem;
+  margin-bottom: 1.2rem;
+  display: block;
+  filter: drop-shadow(0 0 20px rgba(243,156,18,0.4));
+}
+
+.step-number {
+  position: absolute;
+  top: 1.5rem;
+  right: 1.5rem;
+  font-family: var(--font-display);
+  font-size: 4rem;
+  color: rgba(255,255,255,0.04);
+  line-height: 1;
+}
+
+.step-title {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.8rem;
+  color: var(--white);
+}
+
+.step-desc {
+  font-size: 0.9rem;
+  color: rgba(255,255,255,0.55);
+  line-height: 1.7;
+}
+
+.vip-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 1rem 2.5rem;
+  background: linear-gradient(135deg, rgba(243,156,18,0.15), rgba(192,57,43,0.15));
+  border: 1px solid rgba(243,156,18,0.4);
+  border-radius: 50px;
+  margin-bottom: 2.5rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--gold);
+  letter-spacing: 0.08em;
+}
+
+/* ============================================================
+   REVIEWS SECTION
+   ============================================================ */
+#reviews {
+  background: var(--dark);
+  overflow: hidden;
+}
+
+.reviews-header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.google-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.8rem 1.8rem;
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: 50px;
+  margin-bottom: 2rem;
+  backdrop-filter: blur(10px);
+}
+
+.google-badge .g-logo {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 900;
+  background: linear-gradient(135deg, #4285F4, #34A853, #FBBC05, #EA4335);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.google-badge .g-score {
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--white);
+}
+
+.stars {
+  color: var(--gold);
+  font-size: 1.1rem;
+  letter-spacing: 0.05em;
+}
+
+.google-badge .g-count { color: rgba(255,255,255,0.5); font-size: 0.85rem; }
+
+/* Carousel */
+.reviews-carousel {
+  position: relative;
+  max-width: 1100px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+
+.reviews-track {
+  display: flex;
+  gap: 1.5rem;
+  transition: transform 0.6s cubic-bezier(0.23,1,0.32,1);
+}
+
+.review-card {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  padding: 2rem;
+  min-width: 340px;
+  max-width: 340px;
+  flex-shrink: 0;
+  backdrop-filter: blur(10px);
+  transition: var(--transition);
+}
+
+.review-card:hover {
+  border-color: rgba(243,156,18,0.3);
+  transform: translateY(-4px);
+}
+
+.review-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.2rem;
+}
+
+.review-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid rgba(243,156,18,0.3);
+  flex-shrink: 0;
+  background: linear-gradient(135deg, var(--red-deep), var(--gold));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  color: white;
+}
+
+.review-author-name { font-weight: 700; font-size: 0.95rem; }
+.review-date { font-size: 0.75rem; color: rgba(255,255,255,0.4); margin-top: 0.1rem; }
+.review-stars { margin-bottom: 0.8rem; font-size: 0.95rem; }
+
+.review-text {
+  font-size: 0.9rem;
+  line-height: 1.75;
+  color: rgba(255,255,255,0.7);
+  font-style: italic;
+}
+
+.review-text::before { content: '"'; color: var(--gold); font-size: 1.5rem; line-height: 0; vertical-align: -0.5rem; margin-right: 0.2rem; }
+.review-text::after { content: '"'; color: var(--gold); font-size: 1.5rem; line-height: 0; vertical-align: -0.5rem; margin-left: 0.2rem; }
+
+.carousel-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 2.5rem;
+}
+
+.carousel-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  color: var(--white);
+  font-size: 1.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition);
+  cursor: pointer;
+}
+
+.carousel-btn:hover {
+  background: var(--red-vivid);
+  border-color: var(--red-vivid);
+  transform: scale(1.1);
+}
+
+.carousel-dots {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.2);
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.dot.active {
+  width: 24px;
+  border-radius: 4px;
+  background: var(--gold);
+}
+
+/* ============================================================
+   INFO PRATIQUES SECTION
+   ============================================================ */
+#info {
+  background: var(--black);
+  position: relative;
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  align-items: start;
+}
+
+.info-left .section-label,
+.info-left .section-title { text-align: left; }
+.info-left .section-label::after { display: none; }
+
+.hours-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 2rem;
+}
+
+.hours-table tr {
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+
+.hours-table tr:last-child { border-bottom: none; }
+
+.hours-table td {
+  padding: 0.8rem 0;
+  font-size: 0.9rem;
+  vertical-align: middle;
+}
+
+.hours-table .day {
+  font-weight: 600;
+  color: rgba(255,255,255,0.85);
+  width: 40%;
+}
+
+.hours-table .time {
+  color: rgba(255,255,255,0.55);
+}
+
+.hours-table .closed {
+  color: var(--red-vivid);
+  font-weight: 600;
+}
+
+.hours-table .open-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.25rem 0.7rem;
+  border-radius: 50px;
+  margin-left: 0.5rem;
+}
+
+.open-indicator.open {
+  background: rgba(39,174,96,0.15);
+  color: #4ade80;
+  border: 1px solid rgba(39,174,96,0.3);
+}
+
+.open-indicator.closed-now {
+  background: rgba(231,76,60,0.15);
+  color: var(--red-vivid);
+  border: 1px solid rgba(231,76,60,0.3);
+}
+
+.open-indicator::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  animation: blinkDot 1.5s ease-in-out infinite;
+}
+
+@keyframes blinkDot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+.info-contact {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.contact-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.2rem;
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  transition: var(--transition);
+}
+
+.contact-item:hover {
+  border-color: rgba(243,156,18,0.3);
+  transform: translateX(4px);
+}
+
+.contact-icon {
+  font-size: 1.3rem;
+  flex-shrink: 0;
+}
+
+.contact-label {
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.4);
+  margin-bottom: 0.2rem;
+}
+
+.contact-value {
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--white);
+}
+
+.contact-value a { color: var(--gold); }
+
+.service-badges {
+  display: flex;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+  margin-bottom: 2rem;
+}
+
+.service-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: 50px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: rgba(255,255,255,0.75);
+}
+
+.info-ctas { display: flex; flex-direction: column; gap: 0.8rem; }
+
+.info-right {
+  position: relative;
+}
+
+.map-container {
+  background: var(--dark2);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  overflow: hidden;
+  aspect-ratio: 1;
+  position: relative;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+}
+
+.map-container iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  filter: grayscale(50%) invert(90%) hue-rotate(180deg);
+  opacity: 0.85;
+}
+
+.map-overlay-card {
+  position: absolute;
+  bottom: 1.5rem;
+  left: 1.5rem;
+  right: 1.5rem;
+  background: rgba(10,10,10,0.92);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(20px);
+  border-radius: 14px;
+  padding: 1.2rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.map-pin { font-size: 1.5rem; }
+
+.map-address { font-size: 0.85rem; }
+.map-address strong { display: block; color: var(--white); margin-bottom: 0.2rem; }
+.map-address span { color: rgba(255,255,255,0.5); font-size: 0.8rem; }
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+footer {
+  background: #050505;
+  border-top: 1px solid rgba(255,255,255,0.05);
+  padding: 4rem 5% 2rem;
+}
+
+.footer-top {
+  display: grid;
+  grid-template-columns: 1.5fr repeat(2, 1fr);
+  gap: 4rem;
+  margin-bottom: 3rem;
+  padding-bottom: 3rem;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+.footer-brand .nav-logo { font-size: 2.2rem; margin-bottom: 1rem; display: inline-block; }
+
+.footer-tagline {
+  font-size: 0.88rem;
+  color: rgba(255,255,255,0.45);
+  line-height: 1.7;
+  margin-bottom: 1.5rem;
+  max-width: 280px;
+}
+
+.social-links {
+  display: flex;
+  gap: 0.8rem;
+}
+
+.social-link {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  transition: var(--transition);
+  color: rgba(255,255,255,0.6);
+}
+
+.social-link:hover {
+  background: linear-gradient(135deg, var(--red-deep), var(--red-vivid));
+  border-color: transparent;
+  color: var(--white);
+  transform: translateY(-3px);
+}
+
+.footer-col h4 {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  letter-spacing: 0.08em;
+  margin-bottom: 1.3rem;
+  color: var(--white-soft);
+}
+
+.footer-links {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.footer-links a {
+  font-size: 0.88rem;
+  color: rgba(255,255,255,0.45);
+  transition: color 0.3s;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.footer-links a:hover { color: var(--gold); }
+.footer-links a::before { content: '→'; font-size: 0.7rem; opacity: 0; transition: opacity 0.3s; }
+.footer-links a:hover::before { opacity: 1; }
+
+.footer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.footer-bottom p { font-size: 0.8rem; color: rgba(255,255,255,0.3); }
+.footer-bottom a { color: rgba(255,255,255,0.5); transition: color 0.3s; }
+.footer-bottom a:hover { color: var(--gold); }
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 1024px) {
+  .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+  .about-image-wrap { max-width: 500px; margin: 0 auto; }
+  .footer-top { grid-template-columns: 1fr 1fr; }
+  .footer-brand { grid-column: 1 / -1; }
+  .info-grid { gap: 2.5rem; }
+}
+
+@media (max-width: 768px) {
+  section { padding: 5rem 5%; }
+
+  nav { padding: 1rem 5%; }
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+
+  #hero {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto;
+    padding-top: 70px;
+    min-height: auto;
+  }
+  .hero-left {
+    padding: 3rem 5% 2rem;
+    order: 2;
+  }
+  .hero-right {
+    order: 1;
+    min-height: 55vw;
+    max-height: 400px;
+  }
+  .hero-right::before {
+    background: linear-gradient(to bottom, #0D0D0D 0%, transparent 30%);
+  }
+  .hero-badges { justify-content: flex-start; }
+  .hero-ctas { justify-content: flex-start; }
+
+  .hero-title { font-size: clamp(3rem, 12vw, 5rem); }
+
+  .menu-grid { grid-template-columns: 1fr; }
+
+  .loyalty-steps { grid-template-columns: 1fr; }
+
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+
+  .info-grid { grid-template-columns: 1fr; }
+  .info-right { order: -1; }
+
+  .review-card { min-width: 300px; max-width: 300px; }
+
+  .footer-top { grid-template-columns: 1fr; gap: 2rem; }
+  .footer-bottom { flex-direction: column; text-align: center; }
+
+  .about-badge { left: -0.5rem; bottom: -0.5rem; }
+}
+
+@media (max-width: 480px) {
+  .hero-ctas { flex-direction: column; align-items: stretch; }
+  .btn-primary, .btn-secondary { text-align: center; justify-content: center; }
+  .stats-grid { grid-template-columns: 1fr 1fr; }
+  .menu-grid { grid-template-columns: 1fr; }
+  .google-badge { flex-wrap: wrap; justify-content: center; }
+  .review-card { min-width: 280px; max-width: 280px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     LOADING SCREEN
+     ============================================================ -->
+<div id="loading-screen">
+  <div class="loading-video-wrap">
+    <video class="loading-video" autoplay loop muted playsinline>
+      <source src="loader.mp4" type="video/mp4">
+    </video>
+  </div>
+  <div class="loading-sub">O.FOOD NANCY · Shichi Korean</div>
+</div>
+
+<!-- ============================================================
+     NAVIGATION
+     ============================================================ -->
+<nav id="navbar">
+  <a href="#hero" class="nav-logo"><img src="logo.jpeg" alt="O.FOOD NANCY & Shichi Korean" style="height:44px;object-fit:contain;display:block;"></a>
+  <ul class="nav-links">
+    <li><a href="#about">Notre Histoire</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#loyalty">Fidélité</a></li>
+    <li><a href="#reviews">Avis</a></li>
+    <li><a href="#info">Infos</a></li>
+  </ul>
+  <div class="nav-icons">
+    <a href="tel:0632585221" class="nav-icon-btn" aria-label="Téléphone">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24 11.47 11.47 0 0 0 3.58.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2z"/></svg>
+    </a>
+    <a href="https://www.instagram.com/o.food_shichi.korean/" target="_blank" rel="noopener" class="nav-icon-btn" aria-label="Instagram">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
+    </a>
+    <div class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile menu -->
+<div class="mobile-menu" id="mobile-menu">
+  <a href="#about" class="mobile-link">Histoire</a>
+  <a href="#menu" class="mobile-link">Menu</a>
+  <a href="#loyalty" class="mobile-link">Fidélité</a>
+  <a href="#reviews" class="mobile-link">Avis</a>
+  <a href="#info" class="mobile-link">Infos</a>
+  <a href="tel:0632585221" class="mobile-link" style="color:var(--gold)">Commander →</a>
+</div>
+
+<!-- ============================================================
+     HERO
+     ============================================================ -->
+<section id="hero">
+
+  <!-- Colonne gauche : texte -->
+  <div class="hero-left">
+    <div class="hero-content">
+      <h1 class="hero-title">
+        <span class="line"><span>O.FOOD NANCY</span></span>
+        <span class="line"><span>& Shichi Korean</span></span>
+      </h1>
+
+      <p class="hero-subtitle">Street food coréenne authentique</p>
+
+      <div class="hero-address">
+        <span>📍 <strong>43 rue du Maréchal Victor, Nancy</strong></span>
+        <span>📞 <strong>06 32 58 52 21</strong></span>
+        <span>🕐 <strong>Lun–Ven</strong> 11h30–14h30 · 18h00–22h00</span>
+      </div>
+
+      <div class="hero-ctas">
+        <a href="https://www.ubereats.com/fr/store/shichi-korean/9RwJRAYxV7KikYQ0m6BfXA" target="_blank" rel="noopener" class="delivery-btn ubereats-btn">
+          <img src="uber-eats.svg" alt="Uber Eats" style="height:22px;width:auto;display:block;">
+        </a>
+        <a href="https://deliveroo.fr/fr/menu/Nancy/stanislas-meurthe/shichi-korean" target="_blank" rel="noopener" class="delivery-btn deliveroo-btn">
+          <img src="deliveroo-logo.svg" alt="Deliveroo" style="height:22px;width:auto;display:block;">
+        </a>
+        <a href="#menu" class="btn-secondary">
+          Voir le menu
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Voile sur tout le hero -->
+  <div class="hero-overlay"></div>
+
+  <!-- Particules sur tout le hero -->
+  <canvas id="hero-canvas"></canvas>
+
+  <!-- Colonne droite : photo -->
+  <div class="hero-right">
+    <div class="hero-deco-rect"></div>
+    <img src="photohero.jpeg" alt="Plat signature O.FOOD NANCY" class="hero-right-img">
+  </div>
+
+  <!-- Scroll indicator -->
+  <div class="scroll-indicator">
+    <span>Découvrir</span>
+    <div class="scroll-chevron"></div>
+  </div>
+
+</section>
+
+<!-- ============================================================
+     ABOUT / CONCEPT
+     ============================================================ -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <div class="section-label">맛있는 — Notre Histoire</div>
+      <h2 class="section-title">L'Art de la<br><span style="background:linear-gradient(135deg,var(--red-vivid),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">Street Food</span></h2>
+      <p>Chez <strong>O Food</strong>, chaque plat est une invitation à voyager. Nous puisons dans les traditions culinaires coréennes les plus authentiques pour vous offrir une expérience gustative hors du commun.</p>
+      <p>Nos recettes sont le fruit d'un savoir-faire transmis directement depuis les cuisines de Séoul. Chaque marinade, chaque sauce, chaque cuisson est pensée pour sublimer les ingrédients et révéler des arômes profonds, complexes et authentiquement coréens.</p>
+      <p>Chaque sauce, chaque accompagnement est préparé <strong>avec passion, chaque jour</strong>, pour que vous retrouviez l'émotion authentique des ruelles animées de Corée — ici, à Nancy.</p>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-number" data-count="100" data-suffix="+">0+</div>
+          <div class="stat-label">Avis Google</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number" data-count="4.8" data-suffix="⭐" data-decimal="true">0⭐</div>
+          <div class="stat-label">Note Moyenne</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number" data-count="100" data-suffix="%">0%</div>
+          <div class="stat-label">Halal Certifié</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number" data-count="3000" data-suffix="+">0+</div>
+          <div class="stat-label">Clients Satisfaits</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="about-image-wrap reveal" style="transition-delay:0.2s">
+      <div class="about-img-frame">
+        <img src="section2.jpeg" alt="O.FOOD NANCY & Shichi Korean" loading="lazy">
+      </div>
+      <div class="about-badge">
+        <div class="badge-icon">🇰🇷</div>
+        <div class="badge-text">Authentique Coréen</div>
+      </div>
+      <div class="about-deco"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     MENU / BEST SELLERS
+     ============================================================ -->
+<section id="menu">
+  <div class="menu-header reveal">
+    <div class="section-label">최고의 맛 — Best Sellers</div>
+    <h2 class="section-title">Nos Incontournables</h2>
+    <div class="menu-divider"></div>
+    <p class="menu-desc">Plongez dans l'univers de la street food coréenne avec nos plats signature, préparés chaque jour avec les meilleures recettes de Séoul.</p>
+  </div>
+
+  <div class="menu-grid">
+    <!-- Card 1 : Yangnyeom Chicken -->
+    <div class="menu-card reveal" style="transition-delay:0.1s">
+      <div class="menu-card-img">
+        <span class="card-badge bestseller">⭐ Best Seller</span>
+        <img src="bestseller1.png" alt="Yangnyeom Chicken" loading="lazy">
+        <div class="menu-card-img-overlay">
+          <button class="menu-order-btn" onclick="openOrderPopup()">Commander →</button>
+        </div>
+      </div>
+      <div class="menu-card-body">
+        <h3 class="menu-card-name">Yangnyeom Chicken</h3>
+        <p class="menu-card-desc">Poulet double frit, nappé de notre sauce sucré-pimentée signature. Croustillant, caramélisé, inoubliable.</p>
+        <div class="menu-card-footer">
+          <span class="menu-card-price">14,90€</span>
+          <div class="menu-card-tags">
+            <span class="tag">Double Frit</span>
+            <span class="tag">Halal</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 2 : Bibimbap -->
+    <div class="menu-card reveal" style="transition-delay:0.2s">
+      <div class="menu-card-img">
+        <span class="card-badge">🍽️ Coup de Cœur</span>
+        <img src="bestseller2.png" alt="Bibimbap Bœuf Mariné" loading="lazy">
+        <div class="menu-card-img-overlay">
+          <button class="menu-order-btn" onclick="openOrderPopup()">Commander →</button>
+        </div>
+      </div>
+      <div class="menu-card-body">
+        <h3 class="menu-card-name">Bibimbap Bœuf Mariné</h3>
+        <p class="menu-card-desc">Riz chaud, bœuf mariné à la coréenne, légumes croquants, œuf et sauce gochujang maison. Un classique absolu.</p>
+        <div class="menu-card-footer">
+          <span class="menu-card-price">14,90€</span>
+          <div class="menu-card-tags">
+            <span class="tag">Complet</span>
+            <span class="tag">Halal</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 3 : Corndog Mozzarella -->
+    <div class="menu-card reveal" style="transition-delay:0.3s">
+      <div class="menu-card-img">
+        <span class="card-badge">🧀 Fondant</span>
+        <img src="bestseller3.png" alt="Corndog Mozzarella" loading="lazy">
+        <div class="menu-card-img-overlay">
+          <button class="menu-order-btn" onclick="openOrderPopup()">Commander →</button>
+        </div>
+      </div>
+      <div class="menu-card-body">
+        <h3 class="menu-card-name">Corndog Mozzarella</h3>
+        <p class="menu-card-desc">Saucisse enrobée d'une pâte moelleuse, cœur de mozzarella filante. Frit à la perfection, saupoudré de sucre.</p>
+        <div class="menu-card-footer">
+          <span class="menu-card-price">6,50€</span>
+          <div class="menu-card-tags">
+            <span class="tag">Street Food</span>
+            <span class="tag">Halal</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 4 : Corndog Ramen Crust -->
+    <div class="menu-card reveal" style="transition-delay:0.4s">
+      <div class="menu-card-img">
+        <span class="card-badge bestseller">🔥 Tendance</span>
+        <img src="bestseller4.png" alt="Corndog Ramen Crust" loading="lazy">
+        <div class="menu-card-img-overlay">
+          <button class="menu-order-btn" onclick="openOrderPopup()">Commander →</button>
+        </div>
+      </div>
+      <div class="menu-card-body">
+        <h3 class="menu-card-name">Corndog Ramen Crust</h3>
+        <p class="menu-card-desc">Notre corndog signature recouvert d'une croûte de nouilles ramen frites. Textures folles, crunch incomparable.</p>
+        <div class="menu-card-footer">
+          <span class="menu-card-price">7,50€</span>
+          <div class="menu-card-tags">
+            <span class="tag">Signature</span>
+            <span class="tag">Halal</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="menu-cta-wrap reveal">
+    <button onclick="openOrderPopup()" class="btn-primary" style="display:inline-flex">
+      Commander maintenant →
+    </button>
+  </div>
+</section>
+
+<!-- ============================================================
+     LOYALTY PROGRAM
+     ============================================================ -->
+<section id="loyalty">
+  <div class="loyalty-inner">
+    <div class="reveal">
+      <div class="loyalty-crown">👑</div>
+      <div class="section-label" style="justify-content:center">Programme de Fidélité</div>
+      <h2 class="section-title">Gourmet<br><span style="background:linear-gradient(135deg,var(--gold),var(--yellow));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">Rewards</span></h2>
+      <p style="color:rgba(255,255,255,0.55);max-width:520px;margin:0 auto 1.5rem;line-height:1.7">Chaque commande vous rapproche d'une récompense. Accumulez vos points et profitez d'avantages exclusifs réservés à nos membres.</p>
+
+      <div class="vip-badge">
+        <span>👑</span>
+        <span>Statut VIP disponible — Avantages exclusifs & offres surprises</span>
+      </div>
+    </div>
+
+    <div class="loyalty-steps">
+      <div class="loyalty-step reveal" style="transition-delay:0.1s">
+        <span class="step-number">01</span>
+        <span class="step-icon">🛒</span>
+        <h3 class="step-title">Commandez</h3>
+        <p class="step-desc">Passez commande en Click & Collect ou en livraison. Chaque euro dépensé génère des points Gourmet.</p>
+      </div>
+      <div class="loyalty-step reveal" style="transition-delay:0.25s">
+        <span class="step-number">02</span>
+        <span class="step-icon">⭐</span>
+        <h3 class="step-title">Accumulez</h3>
+        <p class="step-desc">Vos points s'accumulent à chaque visite. Plus vous commandez, plus vite vous montez en statut VIP.</p>
+      </div>
+      <div class="loyalty-step reveal" style="transition-delay:0.4s">
+        <span class="step-number">03</span>
+        <span class="step-icon">🎁</span>
+        <h3 class="step-title">Profitez</h3>
+        <p class="step-desc">Échangez vos points contre des plats offerts, des réductions exclusives et des surprises VIP.</p>
+      </div>
+    </div>
+
+    <div class="reveal">
+      <a href="tel:0632585221" class="btn-primary" style="display:inline-flex">
+        Rejoindre Gourmet Rewards →
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     REVIEWS
+     ============================================================ -->
+<section id="reviews">
+  <div class="reviews-header reveal">
+    <div class="google-badge">
+      <span class="g-logo">G</span>
+      <div class="stars">★★★★★</div>
+      <span class="g-score">4,8 / 5</span>
+      <span class="g-count">· 500+ avis Google</span>
+    </div>
+    <div class="section-label" style="justify-content:center">Témoignages</div>
+    <h2 class="section-title">Ils nous font<br><span style="background:linear-gradient(135deg,var(--red-vivid),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">Confiance</span></h2>
+  </div>
+
+  <div class="reviews-carousel reveal">
+    <div class="reviews-track" id="reviews-track">
+
+      <div class="review-card">
+        <div class="review-header">
+          <div class="review-avatar">S</div>
+          <div>
+            <div class="review-author-name">Sarah M.</div>
+            <div class="review-date">Il y a 2 semaines</div>
+          </div>
+        </div>
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">Le meilleur Yangnyeom Chicken que j'ai mangé en dehors de la Corée ! La sauce est parfaite, le poulet ultra-croustillant. On est revenus 3 fois ce mois-ci tellement c'est addictif.</p>
+      </div>
+
+      <div class="review-card">
+        <div class="review-header">
+          <div class="review-avatar" style="background:linear-gradient(135deg,#2980b9,#27AE60)">K</div>
+          <div>
+            <div class="review-author-name">Karim B.</div>
+            <div class="review-date">Il y a 1 mois</div>
+          </div>
+        </div>
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">Enfin un restaurant halal qui ne fait aucun compromis sur la qualité ! Le Corndog Ramen Crust c'est une révélation. Nancy avait besoin d'une adresse comme ça.</p>
+      </div>
+
+      <div class="review-card">
+        <div class="review-header">
+          <div class="review-avatar" style="background:linear-gradient(135deg,var(--gold),#e67e22)">L</div>
+          <div>
+            <div class="review-author-name">Lucie T.</div>
+            <div class="review-date">Il y a 3 semaines</div>
+          </div>
+        </div>
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">Le Bibimbap est délicieux, généreux et bien équilibré. Le service est rapide et sympa. Je recommande à 200% ! Le programme de fidélité est un super plus.</p>
+      </div>
+
+      <div class="review-card">
+        <div class="review-header">
+          <div class="review-avatar" style="background:linear-gradient(135deg,#8e44ad,var(--red-vivid))">A</div>
+          <div>
+            <div class="review-author-name">Ahmed K.</div>
+            <div class="review-date">Il y a 5 jours</div>
+          </div>
+        </div>
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">Rapport qualité/prix imbattable à Nancy. Portions généreuses, goûts authentiques. La double friture change vraiment tout — c'est croustillant même après 20 minutes.</p>
+      </div>
+
+      <div class="review-card">
+        <div class="review-header">
+          <div class="review-avatar" style="background:linear-gradient(135deg,#16a085,#2980b9)">M</div>
+          <div>
+            <div class="review-author-name">Marie-Claire D.</div>
+            <div class="review-date">Il y a 2 mois</div>
+          </div>
+        </div>
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">Une découverte incroyable ! On ne connaissait pas la cuisine coréenne et O Food nous a complètement conquis. Les corndogs sont une obsession maintenant chez nous !</p>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="carousel-controls reveal">
+    <button class="carousel-btn" id="prev-btn" aria-label="Précédent">‹</button>
+    <div class="carousel-dots" id="carousel-dots"></div>
+    <button class="carousel-btn" id="next-btn" aria-label="Suivant">›</button>
+  </div>
+</section>
+
+<!-- ============================================================
+     INFO PRATIQUES
+     ============================================================ -->
+<section id="info">
+  <div class="info-grid">
+    <div class="info-left reveal">
+      <div class="section-label">Venir nous voir</div>
+      <h2 class="section-title">Infos<br><span style="background:linear-gradient(135deg,var(--red-vivid),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">Pratiques</span></h2>
+
+      <table class="hours-table">
+        <tbody>
+          <tr>
+            <td class="day">Lundi</td>
+            <td class="time">11h30–14h30, 18h00–22h00</td>
+          </tr>
+          <tr>
+            <td class="day">Mardi</td>
+            <td class="time">11h30–14h30, 18h00–22h00</td>
+          </tr>
+          <tr>
+            <td class="day">Mercredi</td>
+            <td class="time">11h30–14h30, 18h00–22h00</td>
+          </tr>
+          <tr>
+            <td class="day">Jeudi</td>
+            <td class="time">11h30–14h30, 18h00–22h00</td>
+          </tr>
+          <tr>
+            <td class="day">Vendredi</td>
+            <td class="time">11h30–14h30, 18h00–23h00 <span id="today-status"></span></td>
+          </tr>
+          <tr>
+            <td class="day">Samedi</td>
+            <td class="time">17h30–23h00</td>
+          </tr>
+          <tr>
+            <td class="day">Dimanche</td>
+            <td class="time">18h00–22h00</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="info-contact">
+        <div class="contact-item">
+          <span class="contact-icon">📍</span>
+          <div>
+            <div class="contact-label">Adresse</div>
+            <div class="contact-value">43 rue du Maréchal Victor, Nancy</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <span class="contact-icon">📞</span>
+          <div>
+            <div class="contact-label">Téléphone</div>
+            <div class="contact-value"><a href="tel:0632585221">06 32 58 52 21</a></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="service-badges">
+        <span class="service-badge">✅ 100% Halal</span>
+        <span class="service-badge">🚗 Click &amp; Collect</span>
+        <span class="service-badge">🛵 Livraison</span>
+      </div>
+
+      <div class="info-ctas">
+        <a href="tel:0632585221" class="btn-primary" style="justify-content:center">
+          Commander en Click &amp; Collect →
+        </a>
+        <a href="tel:0632585221" class="btn-secondary" style="justify-content:center">
+          Commander en Livraison
+        </a>
+      </div>
+    </div>
+
+    <div class="info-right reveal" style="transition-delay:0.2s">
+      <div class="map-container">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2636.0!2d6.1838!3d48.6921!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNDjCsDQxJzMxLjYiTiA2wrAxMScwMS4yIkU!5e0!3m2!1sfr!2sfr!4v1234567890"
+          allowfullscreen=""
+          loading="lazy"
+          title="O.FOOD NANCY & Shichi Korean — 43 rue du Maréchal Victor">
+        </iframe>
+        <div class="map-overlay-card">
+          <span class="map-pin">📍</span>
+          <div class="map-address">
+            <strong>O.FOOD NANCY & Shichi Korean</strong>
+            <span>43 rue du Maréchal Victor, 54000 Nancy</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     FOOTER
+     ============================================================ -->
+<!-- ============================================================
+     ORDER POPUP
+     ============================================================ -->
+<div id="order-popup">
+  <div class="popup-backdrop" onclick="closeOrderPopup()"></div>
+  <div class="popup-card">
+    <button class="popup-close" onclick="closeOrderPopup()">✕</button>
+    <div class="popup-title">Commander maintenant</div>
+    <div class="popup-sub">Choisissez votre plateforme de livraison</div>
+    <div class="popup-divider"></div>
+    <div class="popup-options">
+      <a href="https://www.ubereats.com/fr/store/shichi-korean/9RwJRAYxV7KikYQ0m6BfXA" target="_blank" rel="noopener" class="popup-option ubereats">
+        <img src="uber-eats.svg" alt="Uber Eats">
+        <div class="popup-option-text">
+          <div class="popup-option-name">Uber Eats</div>
+          <div class="popup-option-desc">Livraison à domicile</div>
+        </div>
+        <span class="popup-option-arrow">→</span>
+      </a>
+      <a href="https://deliveroo.fr/fr/menu/Nancy/stanislas-meurthe/shichi-korean" target="_blank" rel="noopener" class="popup-option deliveroo">
+        <img src="deliveroo-logo.svg" alt="Deliveroo">
+        <div class="popup-option-text">
+          <div class="popup-option-name">Deliveroo</div>
+          <div class="popup-option-desc">Livraison à domicile</div>
+        </div>
+        <span class="popup-option-arrow">→</span>
+      </a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <img src="logo.jpeg" alt="O.FOOD NANCY & Shichi Korean" style="height:56px;object-fit:contain;display:block;margin-bottom:1rem;">
+      <p class="footer-tagline">Street food coréenne authentique au cœur de Nancy. Double friture, saveurs intenses, 100% Halal certifié.</p>
+      <div class="social-links">
+        <a href="#" class="social-link" aria-label="Instagram">IG</a>
+        <a href="#" class="social-link" aria-label="Facebook">FB</a>
+        <a href="#" class="social-link" aria-label="TikTok">TK</a>
+        <a href="tel:0632585221" class="social-link" aria-label="Téléphone">TEL</a>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h4>Navigation</h4>
+      <ul class="footer-links">
+        <li><a href="#about">Notre Histoire</a></li>
+        <li><a href="#menu">Best Sellers</a></li>
+        <li><a href="#loyalty">Gourmet Rewards</a></li>
+        <li><a href="#reviews">Avis Clients</a></li>
+        <li><a href="#info">Infos Pratiques</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul class="footer-links">
+        <li><a href="tel:0632585221">06 32 58 52 21</a></li>
+        <li><a href="#">43 rue du Maréchal Victor</a></li>
+        <li><a href="#">54000 Nancy</a></li>
+        <li><a href="#">Mentions légales</a></li>
+        <li><a href="#">Politique de confidentialité</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2024 O.FOOD NANCY & Shichi Korean — Tous droits réservés</p>
+    <p>Fait par <a href="https://noanweb.com" target="_blank" rel="noopener">noanweb</a> · <a href="https://noanweb.com" target="_blank" rel="noopener">noanweb.com</a> · <a href="#">Mentions légales</a></p>
+  </div>
+</footer>
+
+<!-- ============================================================
+     JAVASCRIPT
+     ============================================================ -->
+<script>
+/* ============================================================
+   LOADING SCREEN
+   ============================================================ */
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    document.getElementById('loading-screen').classList.add('hidden');
+  }, 1600);
+});
+
+/* ============================================================
+   NAVIGATION
+   ============================================================ */
+const navbar = document.getElementById('navbar');
+const hamburger = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobile-menu');
+const mobileLinks = document.querySelectorAll('.mobile-link');
+
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 60);
+});
+
+hamburger.addEventListener('click', () => {
+  hamburger.classList.toggle('active');
+  mobileMenu.classList.toggle('active');
+  document.body.style.overflow = mobileMenu.classList.contains('active') ? 'hidden' : '';
+});
+
+mobileLinks.forEach(link => {
+  link.addEventListener('click', () => {
+    hamburger.classList.remove('active');
+    mobileMenu.classList.remove('active');
+    document.body.style.overflow = '';
+  });
+});
+
+
+/* ============================================================
+   PARTICLE SYSTEM
+   ============================================================ */
+const canvas = document.getElementById('hero-canvas');
+const ctx = canvas.getContext('2d');
+let particles = [];
+
+function resizeCanvas() {
+  const hero = document.getElementById('hero');
+  canvas.width = hero.offsetWidth;
+  canvas.height = hero.offsetHeight;
+}
+
+class Particle {
+  constructor() { this.reset(); }
+  reset() {
+    this.x = Math.random() * canvas.width;
+    this.y = Math.random() * canvas.height;
+    this.size = Math.random() * 2 + 0.5;
+    this.speedX = (Math.random() - 0.5) * 0.4;
+    this.speedY = -Math.random() * 0.6 - 0.2;
+    this.opacity = Math.random() * 0.6 + 0.1;
+    this.color = Math.random() > 0.5 ? '#F39C12' : '#E74C3C';
+  }
+  update() {
+    this.x += this.speedX;
+    this.y += this.speedY;
+    this.opacity -= 0.002;
+    if (this.y < -10 || this.opacity <= 0) this.reset();
+  }
+  draw() {
+    ctx.save();
+    ctx.globalAlpha = this.opacity;
+    ctx.fillStyle = this.color;
+    ctx.shadowBlur = 6;
+    ctx.shadowColor = this.color;
+    ctx.beginPath();
+    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+}
+
+function initParticles() {
+  resizeCanvas();
+  particles = Array.from({ length: 80 }, () => new Particle());
+}
+
+function animateParticles() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  particles.forEach(p => { p.update(); p.draw(); });
+  requestAnimationFrame(animateParticles);
+}
+
+window.addEventListener('resize', () => {
+  resizeCanvas();
+  particles.forEach(p => p.reset());
+}, { passive: true });
+
+initParticles();
+animateParticles();
+
+/* ============================================================
+   BUTTON RIPPLE EFFECT
+   ============================================================ */
+document.querySelectorAll('.btn-primary').forEach(btn => {
+  btn.addEventListener('click', function(e) {
+    const rect = btn.getBoundingClientRect();
+    const ripple = document.createElement('span');
+    ripple.classList.add('ripple');
+    const size = Math.max(rect.width, rect.height);
+    ripple.style.cssText = `
+      width:${size}px;height:${size}px;
+      left:${e.clientX - rect.left - size/2}px;
+      top:${e.clientY - rect.top - size/2}px;
+    `;
+    btn.appendChild(ripple);
+    setTimeout(() => ripple.remove(), 700);
+  });
+});
+
+/* ============================================================
+   SCROLL REVEAL (Intersection Observer)
+   ============================================================ */
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+
+document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+/* ============================================================
+   ANIMATED COUNTERS
+   ============================================================ */
+function animateCounter(el) {
+  const target = parseFloat(el.getAttribute('data-count'));
+  const suffix = el.getAttribute('data-suffix') || '';
+  const isDecimal = el.getAttribute('data-decimal') === 'true';
+  const duration = 1800;
+  const start = performance.now();
+
+  function update(now) {
+    const elapsed = now - start;
+    const progress = Math.min(elapsed / duration, 1);
+    const eased = 1 - Math.pow(1 - progress, 3);
+    const value = isDecimal
+      ? (eased * target).toFixed(1)
+      : Math.round(eased * target);
+    el.textContent = value + suffix;
+    if (progress < 1) requestAnimationFrame(update);
+  }
+  requestAnimationFrame(update);
+}
+
+const counterObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      animateCounter(entry.target);
+      counterObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.5 });
+
+document.querySelectorAll('[data-count]').forEach(el => counterObserver.observe(el));
+
+/* ============================================================
+   CAROUSEL / SLIDER
+   ============================================================ */
+const track = document.getElementById('reviews-track');
+const prevBtn = document.getElementById('prev-btn');
+const nextBtn = document.getElementById('next-btn');
+const dotsContainer = document.getElementById('carousel-dots');
+
+let currentIndex = 0;
+let autoplayTimer;
+
+function getCardWidth() {
+  const card = track.querySelector('.review-card');
+  if (!card) return 340;
+  const style = window.getComputedStyle(card);
+  return card.offsetWidth + parseFloat(style.marginRight || 0) + 24;
+}
+
+function getVisibleCount() {
+  const w = window.innerWidth;
+  if (w < 480) return 1;
+  if (w < 900) return 2;
+  return 3;
+}
+
+const totalCards = track.querySelectorAll('.review-card').length;
+
+function getTotalSlides() {
+  return Math.max(1, totalCards - getVisibleCount() + 1);
+}
+
+function buildDots() {
+  dotsContainer.innerHTML = '';
+  for (let i = 0; i < getTotalSlides(); i++) {
+    const dot = document.createElement('div');
+    dot.classList.add('dot');
+    if (i === 0) dot.classList.add('active');
+    dot.addEventListener('click', () => goTo(i));
+    dotsContainer.appendChild(dot);
+  }
+}
+
+function updateDots() {
+  dotsContainer.querySelectorAll('.dot').forEach((dot, i) => {
+    dot.classList.toggle('active', i === currentIndex);
+  });
+}
+
+function goTo(index) {
+  const total = getTotalSlides();
+  currentIndex = Math.max(0, Math.min(index, total - 1));
+  const offset = currentIndex * getCardWidth();
+  track.style.transform = `translateX(-${offset}px)`;
+  updateDots();
+}
+
+function next() {
+  const total = getTotalSlides();
+  goTo(currentIndex >= total - 1 ? 0 : currentIndex + 1);
+}
+
+function prev() {
+  const total = getTotalSlides();
+  goTo(currentIndex <= 0 ? total - 1 : currentIndex - 1);
+}
+
+prevBtn.addEventListener('click', () => { clearInterval(autoplayTimer); prev(); startAutoplay(); });
+nextBtn.addEventListener('click', () => { clearInterval(autoplayTimer); next(); startAutoplay(); });
+
+function startAutoplay() {
+  autoplayTimer = setInterval(next, 4000);
+}
+
+buildDots();
+startAutoplay();
+
+window.addEventListener('resize', () => {
+  buildDots();
+  goTo(0);
+}, { passive: true });
+
+/* ============================================================
+   OPEN/CLOSED STATUS
+   ============================================================ */
+function updateStatus() {
+  const now = new Date();
+  const day = now.getDay(); // 0=Sun,1=Mon,...,6=Sat
+  const hour = now.getHours();
+  const min = now.getMinutes();
+  const time = hour + min / 60;
+
+  const statusEl = document.getElementById('today-status');
+  if (!statusEl) return;
+
+  let isOpen = false;
+  const midi = time >= 11.5 && time < 14.5;
+  const soirNormal = time >= 18 && time < 22;
+  const soirLong = time >= 18 && time < 23;
+
+  if (day >= 1 && day <= 4) {
+    // Lun-Jeu : 11h30-14h30, 18h00-22h00
+    isOpen = midi || soirNormal;
+  } else if (day === 5) {
+    // Vendredi : 11h30-14h30, 18h00-23h00
+    isOpen = midi || soirLong;
+  } else if (day === 6) {
+    // Samedi : 17h30-23h00
+    isOpen = time >= 17.5 && time < 23;
+  } else if (day === 0) {
+    // Dimanche : 18h00-22h00
+    isOpen = time >= 18 && time < 22;
+  }
+
+  statusEl.innerHTML = isOpen
+    ? '<span class="open-indicator open">Ouvert</span>'
+    : '<span class="open-indicator closed-now">Fermé</span>';
+}
+
+updateStatus();
+
+/* ============================================================
+   CARD 3D TILT on hover
+   ============================================================ */
+document.querySelectorAll('.menu-card').forEach(card => {
+  card.addEventListener('mousemove', (e) => {
+    const rect = card.getBoundingClientRect();
+    const cx = rect.left + rect.width / 2;
+    const cy = rect.top + rect.height / 2;
+    const dx = (e.clientX - cx) / (rect.width / 2);
+    const dy = (e.clientY - cy) / (rect.height / 2);
+    card.style.transform = `
+      perspective(800px)
+      rotateY(${dx * 5}deg)
+      rotateX(${-dy * 5}deg)
+      translateY(-8px)
+    `;
+  });
+
+  card.addEventListener('mouseleave', () => {
+    card.style.transform = '';
+  });
+});
+
+/* ============================================================
+   SMOOTH SCROLL FOR ALL ANCHOR LINKS
+   ============================================================ */
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function(e) {
+    const target = document.querySelector(this.getAttribute('href'));
+    if (target) {
+      e.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+});
+
+/* ============================================================
+   LAZY LOADING IMAGES (native + observer fallback)
+   ============================================================ */
+if ('IntersectionObserver' in window) {
+  const imgObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const img = entry.target;
+        if (img.dataset.src) {
+          img.src = img.dataset.src;
+          img.removeAttribute('data-src');
+        }
+        imgObserver.unobserve(img);
+      }
+    });
+  });
+  document.querySelectorAll('img[loading="lazy"]').forEach(img => imgObserver.observe(img));
+}
+
+/* ============================================================
+   ORDER POPUP
+   ============================================================ */
+function openOrderPopup() {
+  document.getElementById('order-popup').classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeOrderPopup() {
+  document.getElementById('order-popup').classList.remove('active');
+  document.body.style.overflow = '';
+}
+
+// Fermer avec Échap
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') closeOrderPopup();
+});
+</script>
+</body>
+</html>
